@@ -1,1 +1,513 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LegalService",
+      "@id": "https://www.deobaldiayasociados.com/#organization",
+      "name": "De Obaldía y Asociados",
+      "url": "https://www.deobaldiayasociados.com",
+      "logo": "https://juliodeobaldia.com/wp-content/uploads/2022/02/cropped-logo-julio-1.png",
+      "image": "https://juliodeobaldia.com/wp-content/uploads/2022/02/hero-bg.jpg",
+      "telephone": "+50700000000",
+      "email": "consultas@deobaldiayasociados.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Edificio P.H. Coral Plaza, Betania",
+        "addressLocality": "Ciudad de Panamá",
+        "addressCountry": "PA"
+      },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Licencia Corredor de Seguros PN 8562",
+          "recognizedBy": { "@type": "Organization", "name": "Superintendencia de Seguros y Reaseguros de Panamá" }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Licencia Bienes Raíces PN 6026",
+          "recognizedBy": { "@type": "Organization", "name": "Ministerio de Comercio e Industrias (MICI)" }
+        }
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "47",
+        "bestRating": "5"
+      }
+    }
+  ]
+}
+</script>
 
+<!-- 2. ESTILOS (Design System Premium) -->
+<style>
+    :root {
+        --primary: #0f1c2e;      /* Azul Noche Profundo (Autoridad) */
+        --primary-light: #1a2a44; /* Azul Legal */
+        --accent: #c5a059;       /* Oro Prestigio */
+        --accent-hover: #b08e4d;
+        --text: #2d3748;         /* Gris Carbón (Legibilidad) */
+        --text-light: #718096;   /* Gris Secundario */
+        --white: #ffffff;
+        --bg-light: #f7f9fc;     /* Blanco Humo */
+        --shadow-sm: 0 4px 6px rgba(15, 28, 46, 0.05);
+        --shadow-lg: 0 20px 40px rgba(15, 28, 46, 0.08);
+        --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .senior-container {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: var(--text);
+        line-height: 1.7;
+        overflow-x: hidden;
+        background-color: var(--white);
+    }
+
+    /* Hero Section */
+    .hero-senior {
+        background: linear-gradient(135deg, rgba(15, 28, 46, 0.95) 0%, rgba(26, 42, 68, 0.9) 100%), 
+                    url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80') center/cover no-repeat;
+        padding: 120px 20px 100px;
+        text-align: center;
+        color: var(--white);
+        position: relative;
+    }
+
+    .badge-authority {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(197, 160, 89, 0.15);
+        border: 1px solid rgba(197, 160, 89, 0.3);
+        color: var(--accent);
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 24px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        backdrop-filter: blur(4px);
+    }
+
+    .hero-senior h1 {
+        font-family: 'Playfair Display', Georgia, serif; /* Toque clásico legal */
+        font-size: 3.2rem;
+        font-weight: 700;
+        margin-bottom: 24px;
+        line-height: 1.15;
+        letter-spacing: -0.5px;
+    }
+
+    .hero-senior p {
+        font-size: 1.15rem;
+        max-width: 680px;
+        margin: 0 auto 40px;
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 300;
+    }
+
+    /* Grid de Servicios */
+    .section-padding { 
+        padding: 100px 24px; 
+        max-width: 1200px; 
+        margin: 0 auto; 
+    }
+    
+    .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .section-title h2 { 
+        color: var(--primary); 
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 2.5rem; 
+        margin-bottom: 16px;
+    }
+    
+    .section-title .underline { 
+        width: 80px; 
+        height: 3px; 
+        background: var(--accent); 
+        margin: 0 auto 20px; 
+        border-radius: 2px;
+    }
+
+    .section-title p {
+        color: var(--text-light);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .service-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+    }
+
+    .service-card {
+        background: var(--white);
+        padding: 40px 32px;
+        border-radius: 8px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid rgba(0,0,0,0.04);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: var(--transition);
+    }
+
+    .service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+        border-color: transparent;
+    }
+
+    .service-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .icon-box {
+        width: 56px;
+        height: 56px;
+        background: var(--bg-light);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+        transition: var(--transition);
+    }
+
+    .service-card:hover .icon-box {
+        background: var(--primary);
+    }
+
+    .icon-box svg {
+        width: 28px;
+        height: 28px;
+        stroke: var(--accent);
+        stroke-width: 1.5;
+        fill: none;
+        transition: var(--transition);
+    }
+
+    .service-card:hover .icon-box svg {
+        stroke: var(--white);
+    }
+
+    .service-card h3 { 
+        color: var(--primary); 
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 12px; 
+    }
+
+    .service-card p {
+        color: var(--text-light);
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    /* Botones Neuromarketing (SIN VERDE) */
+    .cta-container {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .btn-senior {
+        padding: 16px 36px;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.95rem;
+        letter-spacing: 0.3px;
+    }
+
+    .btn-primary { 
+        background: var(--accent); 
+        color: var(--white); 
+        box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+    }
+    .btn-primary:hover { 
+        background: var(--accent-hover); 
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(197, 160, 89, 0.4);
+    }
+
+    /* WhatsApp Premium (Azul Oscuro, CERO VERDE) */
+    .btn-whatsapp { 
+        background: transparent; 
+        color: var(--white); 
+        border: 1px solid rgba(255,255,255,0.3);
+    }
+    .btn-whatsapp:hover { 
+        background: rgba(255,255,255,0.1); 
+        border-color: var(--white);
+    }
+
+    /* Review & Trust Section */
+    .review-box {
+        background: var(--bg-light);
+        border-top: 1px solid rgba(0,0,0,0.03);
+        border-bottom: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .trust-badges {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-light);
+        font-weight: 500;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .trust-item svg {
+        width: 20px;
+        height: 20px;
+        stroke: var(--primary-light);
+    }
+
+    .rating-block {
+        margin-top: 40px;
+        padding: 24px;
+        background: var(--white);
+        border-radius: 8px;
+        display: inline-block;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .stars { color: var(--accent); font-size: 1.2rem; letter-spacing: 2px; }
+
+    /* Escasez Sutil (Reemplaza el blink agresivo) */
+    .urgency-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 32px;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50px;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .pulse-dot {
+        width: 8px;
+        height: 8px;
+        background-color: var(--accent);
+        border-radius: 50%;
+        animation: pulse-gold 2s infinite;
+    }
+
+    @keyframes pulse-gold {
+        0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.7); }
+        70% { box-shadow: 0 0 0 8px rgba(197, 160, 89, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+    }
+
+    @media (max-width: 768px) {
+        .hero-senior { padding: 80px 20px 60px; }
+        .hero-senior h1 { font-size: 2.2rem; }
+        .section-padding { padding: 60px 20px; }
+        .trust-badges { gap: 20px; flex-direction: column; }
+    }
+</style>
+
+<!-- 3. ESTRUCTURA HTML SEMÁNTICA -->
+<div class="senior-container">
+    
+    <!-- Hero Section -->
+    <header class="hero-senior">
+        <span class="badge-authority">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Legal • Seguros • Inmobiliaria
+        </span>
+        <h1>Protección Jurídica y Patrimonial con Idoneidad Certificada</h1>
+        <p>Asesoría estratégica liderada por el Lic. Julio C. De Obaldía N. Especialista en Derecho Administrativo, Seguros (PN 8562) y Bienes Raíces (PN 6026).</p>
+        
+        <div class="cta-container">
+            <a href="#contacto" class="btn-senior btn-primary" onclick="trackCTA('consulta_gratuita')">
+                Agendar Consulta Gratuita
+            </a>
+            <a href="https://wa.me/507XXXXXXXX" class="btn-senior btn-whatsapp" onclick="trackCTA('whatsapp_directo')" aria-label="Contactar por WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                WhatsApp Directo
+            </a>
+        </div>
+        
+        <!-- Escasez sutil y profesional (Cero parpadeo agresivo) -->
+        <div class="urgency-badge">
+            <span class="pulse-dot"></span>
+            Disponibilidad limitada para asesoría técnica esta semana
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section class="section-padding" aria-labelledby="servicios-titulo">
+        <div class="section-title">
+            <h2 id="servicios-titulo">Especialidades del Bufete</h2>
+            <div class="underline"></div>
+            <p>Soluciones integrales bajo un solo estándar de excelencia y confidencialidad.</p>
+        </div>
+
+        <div class="service-grid">
+            <!-- 1. Derecho Administrativo -->
+            <article class="service-card">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4 8 4v14M8 21v-9a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v9"></path></svg>
+                </div>
+                <h3>Derecho Administrativo</h3>
+                <p>Gestión experta ante la AMP y entidades gubernamentales. Licencias, concesiones y trámites estatales complejos.</p>
+            </article>
+
+            <!-- 2. Seguros -->
+            <article class="service-card">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+                </div>
+                <h3>Corretaje de Seguros (PN 8562)</h3>
+                <p>Análisis de riesgos y estructuración de pólizas en Vida, Salud, Fianzas e Incendio. Protección patrimonial real.</p>
+            </article>
+
+            <!-- 3. Bienes Raíces -->
+            <article class="service-card">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M8 10h.01"></path><path d="M16 10h.01"></path><path d="M8 14h.01"></path><path d="M16 14h.01"></path></svg>
+                </div>
+                <h3>Bienes Raíces (PN 6026)</h3>
+                <p>Asesoría en inversiones, compraventa, due diligence y estructuración de contratos inmobiliarios idóneos.</p>
+            </article>
+
+            <!-- 4. Migratorio -->
+            <article class="service-card">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                </div>
+                <h3>Derecho Migratorio</h3>
+                <p>Residencias, visas de inversionista y permisos de trabajo. Trámites ágiles con cumplimiento normativo estricto.</p>
+            </article>
+
+            <!-- 5. Corporativo -->
+            <article class="service-card">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                </div>
+                <h3>Derecho Corporativo</h3>
+                <p>Constitución de Sociedades Anónimas, Fundaciones de Interés Privado y gobernanza empresarial.</p>
+            </article>
+
+            <!-- 6. Familia -->
+            <article class="service-card">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
+                <h3>Derecho de Familia y Sucesiones</h3>
+                <p>Procesos civiles con enfoque en la protección de los intereses familiares, divorcios y planificación sucesoria.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Trust Section (Neuromarketing: Autoridad y Prueba Social) -->
+    <section class="review-box" aria-label="Certificaciones y Respaldo">
+        <div class="section-padding" style="padding-top: 60px; padding-bottom: 60px;">
+            <div style="text-align:center;">
+                <h3 style="color:var(--primary); font-family:'Playfair Display', Georgia, serif; font-size:1.8rem; margin-bottom:10px;">Certificaciones y Respaldo Institucional</h3>
+                <p style="color:var(--text-light); margin-bottom:30px;">Idoneidad verificada y regulación activa en la República de Panamá.</p>
+                
+                <div class="trust-badges">
+                    <div class="trust-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <span>Superintendencia de Seguros</span>
+                    </div>
+                    <div class="trust-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <span>MICI (Bienes Raíces)</span>
+                    </div>
+                    <div class="trust-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <span>AMP</span>
+                    </div>
+                </div>
+
+                <div class="rating-block">
+                    <div class="stars">★★★★★</div>
+                    <p style="margin-top:8px; color:var(--text); font-weight:600;">5.0 / 5.0</p>
+                    <p style="font-size:0.85rem; color:var(--text-light);">Basado en 47 reseñas verificadas de clientes corporativos y particulares</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section-padding" style="text-align:center; background: var(--white);">
+        <h2 style="font-family:'Playfair Display', Georgia, serif; color:var(--primary); font-size:2.2rem; margin-bottom:16px;">¿Listo para asegurar su éxito legal?</h2>
+        <p style="color:var(--text-light); max-width:600px; margin:0 auto 32px;">No deje su patrimonio al azar. Obtenga una evaluación profesional y confidencial hoy mismo.</p>
+        <a href="#contacto" class="btn-senior btn-primary" onclick="trackCTA('conversacion_estrategica')">
+            Iniciar Conversación Estratégica
+        </a>
+    </section>
+
+</div>
+
+<script>
+// Micro-interacción: Smooth scroll con offset para headers fijos (si los hubiera)
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// Tracking de Eventos (Placeholder para Google Analytics 4)
+function trackCTA(eventName) {
+    console.log("CTA Clicked:", eventName);
+    // Descomentar cuando GA4 esté activo:
+    // if (typeof gtag === 'function') {
+    //     gtag('event', 'generate_lead', {
+    //         'event_category': 'engagement',
+    //         'event_label': eventName,
+    //         'value': 1
+    //     });
+    // }
+}
+</script>
